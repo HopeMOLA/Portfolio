@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Define theme tokens directly in @theme block */
+@theme {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+
+  /* Radius tokens for Tailwind utilities */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Light mode colors */
+  --color-background: oklch(0.98 0.01 180);
+  --color-foreground: oklch(0.12 0.01 180);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.12 0.01 180);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.12 0.01 180);
+  --color-primary: oklch(0.6 0.2 195);
+  --color-primary-foreground: oklch(0.98 0 0);
+  --color-secondary: oklch(0.95 0.02 190);
+  --color-secondary-foreground: oklch(0.12 0.01 180);
+  --color-muted: oklch(0.94 0.01 180);
+  --color-muted-foreground: oklch(0.45 0.02 180);
+  --color-accent: oklch(0.65 0.2 180);
+  --color-accent-foreground: oklch(0.98 0 0);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  --color-border: oklch(0.88 0.01 180);
+  --color-input: oklch(0.88 0.01 180);
+  --color-ring: oklch(0.6 0.2 195);
+  --color-chart-1: oklch(0.6 0.2 195);
+  --color-chart-2: oklch(0.65 0.2 180);
+  --color-chart-3: oklch(0.55 0.18 170);
+  --color-chart-4: oklch(0.58 0.19 185);
+  --color-chart-5: oklch(0.62 0.17 175);
+  --color-sidebar: oklch(0.16 0.015 180);
+  --color-sidebar-foreground: oklch(0.98 0 0);
+  --color-sidebar-primary: oklch(0.72 0.19 190);
+  --color-sidebar-primary-foreground: oklch(0.98 0 0);
+  --color-sidebar-accent: oklch(0.22 0.02 180);
+  --color-sidebar-accent-foreground: oklch(0.98 0 0);
+  --color-sidebar-border: oklch(0.25 0.02 180);
+  --color-sidebar-ring: oklch(0.72 0.19 190);
+}
+
+/* Added --radius CSS variable for components that use calc() */
+:root {
+  --radius: 0.75rem;
+}
+
+/* Override theme colors for dark mode */
+.dark {
+  --color-background: oklch(0.1 0.02 190);
+  --color-foreground: oklch(0.98 0 0);
+  --color-card: oklch(0.15 0.025 190);
+  --color-card-foreground: oklch(0.98 0 0);
+  --color-popover: oklch(0.15 0.025 190);
+  --color-popover-foreground: oklch(0.98 0 0);
+  --color-primary: oklch(0.7 0.18 195);
+  --color-primary-foreground: oklch(0.98 0 0);
+  --color-secondary: oklch(0.2 0.03 190);
+  --color-secondary-foreground: oklch(0.98 0 0);
+  --color-muted: oklch(0.3 0.03 190);
+  --color-muted-foreground: oklch(0.68 0.02 190);
+  --color-accent: oklch(0.68 0.2 180);
+  --color-accent-foreground: oklch(0.12 0.01 180);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: oklch(0.98 0 0);
+  --color-border: oklch(0.25 0.03 190);
+  --color-input: oklch(0.25 0.03 190);
+  --color-ring: oklch(0.7 0.18 195);
+  --color-chart-1: oklch(0.7 0.18 195);
+  --color-chart-2: oklch(0.68 0.2 180);
+  --color-chart-3: oklch(0.62 0.17 170);
+  --color-chart-4: oklch(0.66 0.18 185);
+  --color-chart-5: oklch(0.72 0.17 175);
+  --color-sidebar: oklch(0.15 0.025 190);
+  --color-sidebar-foreground: oklch(0.98 0 0);
+  --color-sidebar-primary: oklch(0.7 0.18 195);
+  --color-sidebar-primary-foreground: oklch(0.98 0 0);
+  --color-sidebar-accent: oklch(0.2 0.03 190);
+  --color-sidebar-accent-foreground: oklch(0.98 0 0);
+  --color-sidebar-border: oklch(0.25 0.03 190);
+  --color-sidebar-ring: oklch(0.7 0.18 195);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Updated gradient background to teal/cyan colors */
+    background: linear-gradient(135deg, oklch(0.1 0.02 190) 0%, oklch(0.08 0.03 180) 50%, oklch(0.12 0.02 200) 100%);
+    background-attachment: fixed;
+  }
+
+  /* Light mode gradient background */
+  :not(.dark) body {
+    background: linear-gradient(135deg, oklch(0.98 0.01 180) 0%, oklch(0.96 0.02 190) 50%, oklch(0.97 0.015 175) 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Adding custom smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations for portfolio */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animation-delay-800 {
+  animation-delay: 0.8s;
+}
